@@ -1,11 +1,19 @@
+[tools]
+elixir = "latest"
+erlang = { version = "29", install_env = { KERL_CONFIGURE_OPTIONS = "--without-dynamic-trace --without-javac --without-odbc --without-wx --enable-pie" } }
+lefthook = "latest"
+rust = "latest"
+
 [settings]
 lockfile = true
 lockfile_platforms = ["linux-x64", "macos-arm64"]
 
-[tools]
-elixir = "latest"
-erlang = { version = "29", install_env = { KERL_CONFIGURE_OPTIONS = "--without-dynamic-trace --without-javac --without-odbc --without-wx --enable-pie" } }
-rust = "latest"
+[hooks]
+postinstall = '''
+mix local.hex --force
+mix local.rebar --force
+lefthook install
+'''
 
 [deps.elixir]
 auto = true

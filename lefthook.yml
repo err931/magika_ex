@@ -1,0 +1,5 @@
+assert_lefthook_installed: true
+commit-msg:
+  commands:
+    commitlint:
+      run: mise x bun -- bunx commitlint --edit {1} --default-config
