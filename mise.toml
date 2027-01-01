@@ -1,4 +1,14 @@
+[settings]
+lockfile = true
+lockfile_platforms = ["linux-x64", "macos-arm64"]
+
 [tools]
-elixir = "1.18.4-otp-28"
-erlang = "28"
+elixir = "latest"
+erlang = { version = "29", install_env = { KERL_CONFIGURE_OPTIONS = "--without-dynamic-trace --without-javac --without-odbc --without-wx --enable-pie" } }
 rust = "latest"
+
+[deps.elixir]
+auto = true
+sources = ["mix.exs", "mix.lock"]
+outputs = ["deps/"]
+run = "mix deps.get"
